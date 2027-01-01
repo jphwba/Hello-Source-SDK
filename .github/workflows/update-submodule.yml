@@ -1,0 +1,24 @@
+name: Update hello-source submodule
+
+on:
+  push:
+    branches: [ "master" ]
+
+jobs:
+  update-parent:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout hello-source
+        uses: actions/checkout@v4
+        with:
+          repository: jphwba/hello-source
+          token: ${{ secrets.UPDATE_MOD_TOKEN }}
+          submodules: false
+
+      - name: Update sdk submodule to latest commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git submodule update --init --remote sdk
+          git add sdk
+          git diff --staged --quiet || (git commit -m "chore: update sdk submodule" && git push)
