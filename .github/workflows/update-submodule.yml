@@ -19,6 +19,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git submodule update --init --remote sdk
+          git submodule update --init --remote SDK
           git add SDK
           git diff --staged --quiet || (git commit -m "Update sdk submodule" && git push)
